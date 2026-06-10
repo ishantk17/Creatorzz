@@ -48,11 +48,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         // 5. get username from token
-        String subject = jwtTokenService.extractSubject(token);
+        Long userId = jwtTokenService.extractUserId(token);
 
         // 6. write on the whiteboard — tell Spring Security this user is authenticated
         UsernamePasswordAuthenticationToken auth =
-                new UsernamePasswordAuthenticationToken(subject, null, List.of());
+                new UsernamePasswordAuthenticationToken(userId, null, List.of());
 
         SecurityContextHolder.getContext().setAuthentication(auth);
 

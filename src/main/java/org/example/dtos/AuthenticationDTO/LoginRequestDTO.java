@@ -1,4 +1,7 @@
 package org.example.dtos.AuthenticationDTO;
 
-public record LoginRequestDTO() {
+public record LoginRequestDTO(
+        String email,
+        String password
+) {
 }

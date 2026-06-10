@@ -15,9 +15,10 @@ public class Video {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long Id;
 
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name="userId" , nullable = false)
-//    private User user;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="userId" , nullable = false)
+    @Setter
+    private User user;
 
     @Setter
     @Column(nullable = false)

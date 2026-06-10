@@ -7,7 +7,6 @@ public record UploadResponseDTO(
         String title,
         String video_url,
         String thumbnail_url,
-        Long views_count,
         VideoVisibility visibility
 ) {
 
