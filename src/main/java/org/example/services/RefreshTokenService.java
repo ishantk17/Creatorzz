@@ -2,8 +2,9 @@ package org.example.services;
 
 import lombok.RequiredArgsConstructor;
 import org.example.Exception.AuthException;
-import org.example.dtos.RefreshTokenPayloadDTO;
+import org.example.dtos.AuthenticationDTO.RefreshTokenPayloadDTO;
 import org.example.entities.RefreshToken;
+import org.example.entities.User;
 import org.example.repositories.RefreshTokenRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -43,18 +44,20 @@ public class RefreshTokenService {
         }
     }
 
-    public boolean validateRefreshToken(String token){
+    public User validateRefreshTokenAndGetUser(String token){
         // hash the token
         String hashedToken = hashToken(token);
+        System.out.println("hashedToken " + hashedToken);
         RefreshToken refreshToken = refreshTokenRepository.findByToken(hashedToken)
                 .orElseThrow(() ->  new AuthException(HttpStatus.UNAUTHORIZED, "Invalid refresh token"));
-
+        System.out.println("refreshToken " + refreshToken);
+        User user = refreshToken.getUser();
         Instant expiry = refreshToken.getExpiresAt();
         if(Instant.now().isAfter(expiry)){
             refreshTokenRepository.delete(refreshToken);
             throw new AuthException(HttpStatus.UNAUTHORIZED, "Refresh token expired");
         }
-        return true;
+        return user;
     }
 
     public RefreshToken saveRefreshTokenToDB(RefreshTokenPayloadDTO refreshTokenPayload){
